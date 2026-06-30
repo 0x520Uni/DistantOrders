@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distant Orders – Konzeptdokument</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1a1a2e;
+      background: #fff;
+      padding: 60px 80px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid #1a1a2e;
+      padding-bottom: 24px;
+      margin-bottom: 48px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 48px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin-bottom: 18px;
+      color: #222;
+    }
+
+    .highlight {
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.65;
+      border-left: 3px solid #1a1a2e;
+      padding-left: 20px;
+      margin: 32px 0;
+      color: #1a1a2e;
+    }
+
+    ul {
+      margin: 0 0 18px 20px;
+      color: #222;
+    }
+
+    ul li {
+      margin-bottom: 7px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 40px 0;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      font-size: 12px;
+      color: #999;
+    }
+
+    @media print {
+      body { padding: 40px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="label">Working Title</div>
+    <h1>Distant Orders</h1>
+    <div class="subtitle">Multiplayer Space Strategy · Konzeptdokument</div>
+  </header>
+
+
+  <h2>Die Idee</h2>
+
+  <p>
+    Distant Orders ist ein Weltraum-Echtzeit-Strategiespiel für mehrere Spieler. Es spielt
+    in einem kleinen, dichten Abschnitt des Weltalls, bevölkert von Asteroidengürteln,
+    Raumstationen und den Flotten der Spieler. Das Grundgerüst klingt vertraut: erkunden,
+    Ressourcen abbauen, Einheiten produzieren, Gegner besiegen.
+  </p>
+
+  <p>
+    Aber Distant Orders dreht an einer Schraube, die in anderen Spielen meistens
+    ignoriert wird: Licht braucht Zeit. Signale auch. Wenn eine deiner Drohnen am anderen
+    Ende der Karte auf eine feindliche Flotte trifft, erfährst du das nicht in diesem
+    Moment. Du erfährst es, wenn der Bericht ankommt.
+  </p>
+
+  <div class="highlight">
+    Der Spieler führt kein Imperium in Echtzeit. Er führt ein Imperium aus dem Rückstand heraus.
+  </div>
+
+  <p>
+    Das ist kein klassischer Nebel des Krieges. Den gibt es natürlich auch — unbekannte
+    Regionen sind unbekannt, bis sie erkundet werden. Aber das eigentliche Prinzip geht
+    tiefer: Selbst was bereits entdeckt wurde, bleibt nur so frisch wie die letzte Meldung.
+    Eine feindliche Station, die vor zehn Spielminuten dort war, ist vielleicht längst
+    weiter gezogen — oder verstärkt worden.
+  </p>
+
+
+  <div class="divider"></div>
+  <h2>Stationen als Kommandozentren</h2>
+
+  <p>
+    Gespielt wird durch Stationen. Nicht im Sinne von „klick auf Station, baue Einheit",
+    sondern als eigentliche Heimat der Spielperspektive. Der Spieler hat immer eine
+    <em>aktive Station</em>: Befehle gehen von dort aus, Berichte kommen dort an.
+  </p>
+
+  <p>
+    Ein Befehl an eine Flotte, die drei Stationen weiter operiert, muss diesen Weg erst
+    zurücklegen. Und die Antwort auch. Das erzwingt ein anderes Denken: Wer näher dran ist,
+    reagiert schneller. Eine Station tief im Feindesland zu haben ist ein echter Vorteil —
+    und ein echter Risikofaktor.
+  </p>
+
+  <p>
+    Stationen selbst können ausgebaut werden: Sensorstärke, Produktionskapazität,
+    Verteidigung, Logistik. Der Ausbau ist budgetiert und macht aus einer neutralen
+    Außenstation einen wichtigen strategischen Punkt.
+  </p>
+
+  <p>
+    Zwischen Stationen wechseln ist möglich, dauert aber genau so lang wie eine Nachricht
+    brauchen würde. Während des Wechsels kann der Spieler von der alten Station aus
+    keine neuen Befehle erteilen. Das macht Stationswechsel zu einer bewussten Entscheidung
+    mit echten Konsequenzen.
+  </p>
+
+
+  <div class="divider"></div>
+  <h2>Drohnen, Schiffe und Aufträge</h2>
+
+  <p>
+    Es gibt zwei grobe Klassen von Einheiten, die sich fundamental unterscheiden.
+  </p>
+
+  <p>
+    <strong>Drohnen</strong> — Mining-, Scout- und Transportdrohnen — sind vollständig
+    autonom. Der Spieler steuert sie nicht direkt. Er gibt der Station Regeln: Welche
+    Ressourcen sollen abgebaut werden? Wie aggressiv soll die Aufklärung sein? Drohnen
+    führen diese Regeln selbst aus, wählen ihre Ziele, optimieren ihre Routen. Das
+    ermöglicht eine robuste Wirtschaftsbasis auch dann, wenn der Spieler gerade
+    anderswo beschäftigt ist.
+  </p>
+
+  <p>
+    <strong>Schiffe und Flotten</strong> warten auf Aufträge. Vier echte Verbandsmissionen:
+    Gebietspatrouille, Reserve, Piraterie/Raid und regionaler Angriff. Ein Verband bekommt
+    ein Ziel und entscheidet lokal, wie er es umsetzt — er kann sich aufteilen, auf
+    Hilferufe reagieren, und das intern schneller als jede Nachricht vom Spieler es
+    könnte. Das ist kein Bug, das ist Designprinzip: lokale Autonomie als Antwort auf
+    Kommunikationslatenz.
+  </p>
+
+
+  <div class="divider"></div>
+  <h2>Information als strategische Ressource</h2>
+
+  <p>
+    Das Spiel behandelt Information wie eine Ressource. Sie kann investiert, vergeudet
+    oder gestohlen werden.
+  </p>
+
+  <p>
+    Scout-Drohnen erkunden aktiv: Sie patrouillieren um Stationen, suchen nach
+    Asteroidenfeldern, spüren feindliche Aktivität auf. Relay-Schiffe können in einem
+    Verband die Kommunikationsrolle übernehmen und Nachrichten schneller weiterleiten.
+    Wer sein Netz besser aufbaut, hat kürzere Latenzen — und damit einen strukturellen
+    Vorteil.
+  </p>
+
+  <p>
+    Feindpositionen werden mit Zeitstempel gespeichert. Auf der Karte ist sichtbar,
+    wie alt eine Information ist. Alte Einheiten an alten Positionen sind unsicher.
+    Eine feindliche Flotte, von der man zehn Minuten nichts gehört hat, könnte überall sein.
+  </p>
+
+  <div class="highlight">
+    Einen entfernten Kampf zu beobachten bedeutet, in die Vergangenheit zu schauen.
+    Das soll sich fließend anfühlen, nicht wie ruckelnde Positions-Updates — sondern
+    wie ein verzögertes Replay, das sich nach und nach mit eintreffenden Meldungen
+    füllt und korrigiert.
+  </div>
+
+
+  <div class="divider"></div>
+  <h2>Spielgefühl</h2>
+
+  <p>
+    Distant Orders will kein hektisches Spiel sein. Der frühe Aufbau soll sich klassisch
+    anfühlen — eine Station, ein Startschiff, erste Entscheidungen zur Produktion.
+    Das Startschiff ist schnell genug für aktives Erkunden und kann kleinere Bedrohungen
+    abwehren, taugt aber nicht als Kampfschiff. Drohnen sind keine Startausstattung,
+    sondern frühe, bewusste Produktionsentscheidungen.
+  </p>
+
+  <p>
+    Mit wachsendem Netz wird das Spiel strategischer. Der Spieler gibt Ziele aus, nicht
+    Einzelbefehle. Direkte Kontrolle bleibt möglich und wichtig für nahegelegene Einheiten,
+    Notfälle und Präzisionsmanöver — ist aber nicht der Kern. Der Kern ist Delegation:
+    gute Aufträge zur richtigen Zeit an die richtigen Einheiten.
+  </p>
+
+  <p>
+    Wer gewinnt, ist nicht zwingend derjenige mit den meisten Schiffen. Sondern derjenige,
+    der besser wusste, was der Gegner tut — und wessen Befehle schneller ankamen.
+  </p>
+
+
+  <div class="divider"></div>
+  <h2>Technische Eckdaten</h2>
+
+  <ul>
+    <li>Multiplayer, 1–8 Spieler, Teams oder FFA</li>
+    <li>Zirkuläre Karte mit Asteroidengürteln und Expansionszonen</li>
+    <li>Serverseitige Simulation, 60 Hz Fixed Tick</li>
+    <li>Nachrichten reisen nicht physisch — sie werden mit geplantem Ankunftszeitpunkt in
+        einer Queue gespeichert und Hop für Hop weitergereicht</li>
+    <li>Spectator-Modus mit zwei Sichten: verzögerte Spielerperspektive und aufgedeckte
+        Observer-Sicht</li>
+    <li>KI-Spieler-Interface ist von Anfang an architektonisch eingeplant</li>
+  </ul>
+
+
+  <footer>
+    Distant Orders · Konzeptphase 2026 · Internes Dokument
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distant Orders – Detailreport</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:      #1a1a2e;
+      --mid:      #444;
+      --light:    #777;
+      --rule:     #e0e0e8;
+      --bg-note:  #f7f7fb;
+      --done:     #1a6b3c;
+      --done-bg:  #e8f5ee;
+      --wip:      #7a5200;
+      --wip-bg:   #fff3cd;
+      --open:     #8b1a1a;
+      --open-bg:  #fdecea;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink);
+      background: #fff;
+      padding: 64px 88px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 28px;
+      margin-bottom: 12px;
+    }
+    .doc-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--light);
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 28px 0 40px;
+      padding: 16px 20px;
+      background: var(--bg-note);
+      border-radius: 6px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--mid);
+    }
+
+    /* ── Status badges ── */
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .tag.done  { color: var(--done); background: var(--done-bg); }
+    .tag.wip   { color: var(--wip);  background: var(--wip-bg);  }
+    .tag.open  { color: var(--open); background: var(--open-bg); }
+
+    /* ── Section structure ── */
+    .section {
+      margin-bottom: 52px;
+    }
+
+    h2 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #2a2a3e;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 18px;
+      color: #2a2a3e;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* ── Callout box ── */
+    .callout {
+      background: var(--bg-note);
+      border-left: 3px solid var(--ink);
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* ── Open-point blocks ── */
+    .open-block {
+      background: var(--open-bg);
+      border-left: 3px solid #c94040;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .open-block strong {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--open);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .open-block ul {
+      margin-left: 14px;
+    }
+    .open-block li {
+      font-size: 13px;
+      color: #5a1010;
+    }
+
+    /* ── WIP blocks ── */
+    .wip-block {
+      background: var(--wip-bg);
+      border-left: 3px solid #c49000;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .wip-block strong {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--wip);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .wip-block ul {
+      margin-left: 14px;
+    }
+    .wip-block li {
+      font-size: 13px;
+      color: #5a3a00;
+    }
+
+    /* ── Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
+      color: #2a2a3e;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── Phase timeline ── */
+    .phases {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .phase-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .phase-card .phase-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 6px;
+    }
+    .phase-card .phase-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .phase-card ul {
+      margin-left: 14px;
+      font-size: 12px;
+      color: var(--mid);
+    }
+    .phase-card ul li { margin-bottom: 3px; }
+    .phase-card.active { border-color: var(--ink); background: var(--bg-note); }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--light);
+    }
+
+    @media print {
+      body { padding: 40px 52px; }
+      .phases { break-inside: avoid; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="doc-label">Internes Dokument · Konzeptphase</div>
+    <h1>Distant Orders</h1>
+    <div class="doc-meta">Detailreport · Stand: Juni 2026 · Multiplayer Space Strategy</div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><span class="tag done">Definiert</span> Entschieden, dokumentiert, stabil</div>
+    <div class="legend-item"><span class="tag wip">In Arbeit</span> Konzept existiert, Details fehlen noch</div>
+    <div class="legend-item"><span class="tag open">Offen</span> Noch nicht definiert oder aktiv diskutiert</div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       1. SPIELKONZEPT
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>01 · Spielkonzept</h2>
+    <h3>Vision & Kernidentität <span class="tag done">Definiert</span></h3>
+
+    <p>
+      Distant Orders ist ein Multiplayer-Echtzeit-Strategiespiel im Weltraum. Spieler bauen
+      ein Netz aus Raumstationen auf, fördern Ressourcen, produzieren Einheiten und versuchen,
+      gegnerische Stationen zu zerstören. Das Grundgerüst ist klassisches RTS — aber ein
+      einzelnes Designprinzip verändert alles:
+    </p>
+
+    <div class="callout">
+      Der Spieler weiß nie exakt, was gerade passiert. Alles, was er sieht, ist eine Meldung —
+      und Meldungen brauchen Zeit, um ihn zu erreichen. Je größer das Reich, desto älter die
+      Information.
+    </div>
+
+    <p>
+      Das ist kein Nebel des Krieges im klassischen Sinn. Unbekannte Bereiche sind unbekannt,
+      ja — aber bereits erkundete Bereiche sind trotzdem nur so aktuell wie der letzte Bericht.
+      Eine feindliche Flotte, die vor fünf Minuten dort war, könnte längst weiter sein.
+    </p>
+
+    <h4>Design-Pfeiler</h4>
+    <ul>
+      <li>Verzögerte Information statt perfekter Sicht</li>
+      <li>Stationsbasierte Befehlsgebung — keine omnipräsente Direktkontrolle</li>
+      <li>Autonome Drohnenlogistik; Schiffe warten auf Aufträge</li>
+      <li>Expansion ist stark, aber teuer und verwundbar</li>
+      <li>Strategisch, nicht hektisch — Positionierung vor Micro</li>
+    </ul>
+
+    <h4>Spielerfantasie</h4>
+    <p>
+      Nicht „wer baut schneller", sondern: Wessen Information ist frischer? Wer hat sein
+      Netz klüger gebaut? Wer überlistet den Gegner mit besserer Aufklärung? Der Spieler
+      führt ein Imperium durch veraltete Meldungen und entfernte Befehle — und soll sich
+      dabei eher wie ein Kommandant fühlen als wie jemand, der ständig jeden Einzelklick
+      macht.
+    </p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       2. INFORMATIONSVERZÖGERUNG
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>02 · Core Mechanic</h2>
+    <h3>Informationsverzögerung <span class="tag done">Definiert</span></h3>
+
+    <p>
+      Jede Einheit nimmt ihre Umgebung lokal und in Echtzeit wahr — das ist der technische
+      Sensor-Zustand. Aber der <em>Spieler</em> erfährt davon erst, wenn ein Bericht seine
+      aktive Station erreicht hat. Dieser Weg kostet Zeit. Je weiter entfernt, desto später
+      die Information.
+    </p>
+
+    <h4>Kommunikationsnetz</h4>
+    <p>
+      Nachrichten reisen nicht als physische Objekte durch die Simulation. Sie werden mit
+      einem geplanten Ankunftszeitpunkt in einer Warteschlange gespeichert — nur der nächste
+      Hop wird zunächst terminiert. Bei Ankunft wird der nächste Teilpfad zum Ziel neu
+      berechnet. Wenn ein Zwischenknoten zerstört wurde, geht die Nachricht verloren.
+    </p>
+
+    <table>
+      <tr><th>Verbindung</th><th>Latenz-Faktor</th><th>Status</th></tr>
+      <tr><td>Station → Station</td><td>1× (Basis)</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Schiff → Station / Station → Schiff</td><td>~2× (Näherung)</td><td><span class="tag wip">In Arbeit</span></td></tr>
+      <tr><td>Relay-Schiff</td><td>zwischen 1× und 2×</td><td><span class="tag wip">In Arbeit</span></td></tr>
+      <tr><td>Konkrete Kostenfunktion</td><td>—</td><td><span class="tag open">Offen</span></td></tr>
+    </table>
+
+    <h4>Reports & Sensor-Trennung</h4>
+    <p>
+      Einheiten halten lokal eine aktuelle Sensorliste. Neue Kontakte erzeugen sofort einen
+      Report. Kontaktverlust erzeugt einen Report mit letztem bekanntem Zeitpunkt und Position.
+      Wichtige Ereignisse (Kampfkontakt, Schaden, zerstörte Einheiten) erzeugen Reports mit
+      hoher Priorität. Dazu kommen periodische Snapshots zur Korrektur verlorener Einzelreports.
+    </p>
+
+    <h4>Verzögerte Vergangenheitsansicht</h4>
+    <p>
+      Entfernte Kämpfe sollen sich nicht durch ruckelnde Positions-Updates anfühlen, sondern
+      wie ein verzögertes Replay — der Spieler schaut buchstäblich in die Vergangenheit.
+      Reports liefern Bewegungssamples, Richtung, Geschwindigkeit und Kampfereignisse;
+      der Client interpoliert zwischen bekannten Zuständen und zeigt fehlende Information
+      als alt oder unsicher statt mit harten Sprüngen.
+    </p>
+
+    <div class="open-block">
+      <strong>Offen</strong>
+      <ul>
+        <li>Konkrete Visualisierung alter Feindpositionen (Verblassen, Fragezeichen, Zeitstempel?)</li>
+        <li>Wann verschwinden alte Kontakte vollständig?</li>
+        <li>Technische Umsetzung der Replay-Timeline im Client</li>
+        <li>Genaue Berechnung der Kommunikationskosten (Balancing)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       3. STATIONEN & KOMMANDO
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>03 · Kommandosystem</h2>
+    <h3>Stationen & aktive Befehlsgebung <span class="tag done">Definiert</span></h3>
+
+    <p>
+      Der Spieler führt sein Reich immer durch genau eine <strong>aktive Station</strong>.
+      Befehle gehen von dort aus; Berichte kommen dort an. Eine Station ist nicht nur ein
+      UI-Anker — sie ist die passende Antwort auf das Latenzsystem: Nähe zur Front bedeutet
+      schnellere Reaktion, aber höheres Risiko.
+    </p>
+
+    <h4>Stationswechsel</h4>
+    <p>
+      Ein Stationswechsel ist kein sofortiger Teleport. Der Wechselbefehl reist wie eine
+      normale Nachricht — erst bei Ankunft wird die neue Station aktiv. Während des Wechsels
+      gilt eine <strong>Befehlssperre</strong>. Wird die Zielstation vorher zerstört,
+      scheitert der Wechsel lautlos; die alte Station bleibt aktiv, und der Spieler erhält
+      eine verzögerte Fehlermeldung. Kein automatischer Fallback.
+    </p>
+
+    <h4>Pool-Modell für Schiffe</h4>
+    <p>
+      Jeder Verband befindet sich zu jedem Zeitpunkt in genau einem von zwei Pools:
+    </p>
+    <ul>
+      <li><strong>Global Pool:</strong> Direktbefehle des Spielers mit voller Latenzdistanz.</li>
+      <li><strong>Station Pool:</strong> Delegation an eine Station — schnellere lokale Reaktion,
+          aber die Station folgt eigener Logik, nicht direkter Spielerintention.</li>
+    </ul>
+    <p>
+      Das Verschieben zwischen den Pools ist der zentrale strategische Hebel.
+    </p>
+
+    <h4>Stationsausbau</h4>
+    <p>
+      Jede Station hat ein begrenztes Ausbau-Budget. Die Startstation darf etwas mehr haben
+      als spätere Gründungen. Rollen entstehen implizit durch gekaufte Upgrades — keine
+      festen Labels wie „Militärstation".
+    </p>
+
+    <table>
+      <tr><th>Kategorie</th><th>Inhalte</th><th>Status</th></tr>
+      <tr><td>Economy</td><td>Mining-Drohnen, Lager, Ressourcenverarbeitung</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Production</td><td>Drone-Module, Schiffsbau, parallele Queues</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Defense</td><td>Waffen, Schilde, Panzerung, Reparatur</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Command</td><td>Latenzreduktion, Kontrolldistanz, Wechselgeschwindigkeit</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Intel/Sensors</td><td>Bessere Sicht, schnellere Reports, Kontaktqualität</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Upgrade-Kosten & Budgetwerte</td><td>Konkrete Zahlen</td><td><span class="tag open">Offen</span></td></tr>
+    </table>
+
+    <div class="wip-block">
+      <strong>In Arbeit</strong>
+      <ul>
+        <li>Konkrete Preset-Namen und Slider-Granularität für Delegationseinstellungen</li>
+        <li>Autonomiegrade der Stationslogik (wie viel entscheidet die Station selbst?)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       4. EINHEITEN
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>04 · Einheiten</h2>
+    <h3>Drohnen, Schiffe & Flotten <span class="tag wip">In Arbeit</span></h3>
+
+    <h4>Drohnen — autonom, nicht direkt steuerbar</h4>
+    <p>
+      Drohnen folgen Stationsregeln und Prioritäten. Der Spieler steuert sie nicht direkt.
+      Das ist eine bewusste Entscheidung: Drohnen sind robuste Wirtschafts- und
+      Aufklärungsinfrastruktur, kein Micro-Werkzeug.
+    </p>
+
+    <table>
+      <tr><th>Drohne</th><th>Rolle</th><th>Status</th></tr>
+      <tr><td>Mining Drone</td><td>Ressourcenabbau auf bekannten Feldern</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Transport Drone</td><td>Automatische Ressourcentransfers zwischen Stationen</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Scout Drone</td><td>Perimeter, Prospecting, Kontaktsuche, Survey Swarm</td><td><span class="tag wip">In Arbeit</span></td></tr>
+    </table>
+
+    <div class="wip-block">
+      <strong>In Arbeit – Scout-Drohnen</strong>
+      <ul>
+        <li>Einzelne Missionsmodi vs. umstellbarer Missionstyp pro Einheit</li>
+        <li>Ob Upgrades oder Varianten existieren</li>
+        <li>Balancing: Reichweite, Aufklärungsgeschwindigkeit, Preis</li>
+      </ul>
+    </div>
+
+    <h4>Schiffe & Verbände</h4>
+    <p>
+      Schiffe warten auf Aufträge und werden zu Verbänden zusammengefasst. Ein Verband
+      bekommt ein Ziel und entscheidet lokal, wie er es umsetzt. Lokale Autonomie ist
+      hier kein Komfortfeature — sie ist die direkte Konsequenz der Kommunikationslatenz.
+    </p>
+
+    <table>
+      <tr><th>Schiffstyp</th><th>Rolle</th><th>Status</th></tr>
+      <tr><td>Starter Ship</td><td>Frühes Scouting, kleines Gefecht, nicht als Kampfschiff</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Relay Ship</td><td>Kommunikation, Führungsschiff im Verband</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Light / Medium / Heavy Cruiser</td><td>Kampf, verschiedene Stärkestufen</td><td><span class="tag wip">In Arbeit</span></td></tr>
+      <tr><td>Settler Ship</td><td>Neue Stationen gründen</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Advanced Settler Ship</td><td>Erweiterte Gründungsoptionen</td><td><span class="tag open">Offen</span></td></tr>
+    </table>
+
+    <h4>Verbandsaufträge</h4>
+    <table>
+      <tr><th>Auftrag</th><th>Beschreibung</th><th>Status</th></tr>
+      <tr><td>Gebietspatrouille</td><td>Patrouilliert Kartenbereich, greift Feinde an</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Reserve</td><td>Wartet, reagiert auf Hilferufe im Einsatzgebiet</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Piraterie / Raid</td><td>Jagt Versorgungslinien, zieht sich vor starkem Feind zurück</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Regionaler Angriff</td><td>Bekommt Region oder Station als Ziel</td><td><span class="tag done">Definiert</span></td></tr>
+    </table>
+
+    <h4>Kampf</h4>
+    <p>
+      Kampf läuft großteils automatisch ab, sobald Feinde in Reichweite sind. Positionierung
+      ist wichtiger als dauerhaftes Ziel-Micro. Schiffe haben Waffen, Erkennungsradius,
+      Schilde und Hüllenpunkte; Schilde nehmen zuerst Schaden.
+    </p>
+
+    <div class="open-block">
+      <strong>Offen – Kampfdetails</strong>
+      <ul>
+        <li>Konkrete Waffensysteme und Reichweiten</li>
+        <li>Differenzierung der Kreuzerkassen (Kosten, Fähigkeiten, Rollen)</li>
+        <li>Advanced Settler Ship: Was unterscheidet ihn vom normalen Settler?</li>
+        <li>Balancing: Schilde, Reparatur, Schadenswerte</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       5. WIRTSCHAFT & RESSOURCEN
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>05 · Wirtschaft</h2>
+    <h3>Ressourcen & Logistik <span class="tag done">Definiert</span></h3>
+
+    <p>
+      Die Wirtschaft spiegelt dieselbe Grundspannung wie das Informationssystem: Distanz
+      kostet. Ressourcen liegen physisch an einem Ort — in Stationslagern, nicht in einem
+      globalen Pool. Transport-Drohnen fahren reale Routen zwischen Stationen. Diese Routen
+      sind sichtbar, raidbar und strategisch relevant.
+    </p>
+
+    <table>
+      <tr><th>Ressource</th><th>Rolle</th><th>Lage auf der Karte</th></tr>
+      <tr><td>Iron</td><td>Basisbau, frühe Einheiten</td><td>Nah, sicher</td></tr>
+      <tr><td>Silicon</td><td>Frühe Militär- und Infrastrukturteile</td><td>Nah, sicher</td></tr>
+      <tr><td>Uranium</td><td>Fortgeschrittene Schiffe</td><td>Mittig</td></tr>
+      <tr><td>Gold</td><td>Spezialschiffe und Systeme</td><td>Selten, Zentrum, umkämpft</td></tr>
+      <tr><td>Platinum</td><td>Late-Game-Ressource</td><td>Selten, Zentrum, umkämpft</td></tr>
+    </table>
+
+    <h4>Bedarfs-Pull-Engine</h4>
+    <p>
+      Wirtschaft läuft nicht über Einzelbefehle, sondern über Bedarf: Stationen melden
+      Bedarfs-Tickets <em>(Ressource, Menge, Priorität, Ort)</em>. Miner und Transporter
+      wählen das wertvollste erreichbare Ticket nach Wert × Nähe × Sicherheit. Der Spieler
+      setzt Regeln und Doktrin, keine Einzelfahrten.
+    </p>
+
+    <h4>Verzögertes Wirtschaftswissen</h4>
+    <p>
+      Die aktive Station kennt ihr eigenes Lager in Echtzeit. Ferne Stationen melden
+      Lagerstand und Baufortschritt als verzögerte Reports — wie Kampf-Intel. Ein
+      Bauauftrag an einer fernen Station kann mit einem NACK zurückkommen, weil das
+      Lager inzwischen geplündert oder anders verbraucht wurde.
+    </p>
+
+    <div class="wip-block">
+      <strong>In Arbeit</strong>
+      <ul>
+        <li>Ticket-Bewertungsformel und konkrete Konstanten</li>
+        <li>Transport-Kapazität pro Drohne</li>
+        <li>Eco-Report-Verzögerungszeiten</li>
+        <li>Depletion-Raten der Asteroidenfelder</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       6. KARTE & EXPANSION
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>06 · Welt & Karte</h2>
+    <h3>Karte, Asteroiden & Expansion <span class="tag wip">In Arbeit</span></h3>
+
+    <p>
+      Die Spielwelt ist eine große kreisförmige Arena. Spieler starten an gegenüberliegenden
+      Rändern. Sichere, frühe Ressourcen liegen nah an den Startbereichen; seltenere,
+      wertvollere Ressourcen liegen näher am Zentrum und sind dauerhaft umkämpft.
+    </p>
+
+    <h4>Erschöpfende Frontier</h4>
+    <p>
+      Asteroidenfelder sind endlich. Im Spielverlauf erschöpfen früh genutzte Felder,
+      und die Mining-Frontier verschiebt sich. Wer zu lange nur sicher abbaut, läuft
+      spät trocken und muss zwangsläufig in riskantere Regionen expandieren. Das koppelt
+      Wirtschaft direkt an Kartenkontrolle.
+    </p>
+
+    <h4>Expansion durch Siedlerschiffe</h4>
+    <p>
+      Neue Stationen entstehen ausschließlich durch Siedlerschiffe. Sie sind langsam, teuer
+      und verwundbar — Expansion ist eine bewusste strategische Verpflichtung mit echtem
+      Risiko.
+    </p>
+
+    <div class="open-block">
+      <strong>Offen</strong>
+      <ul>
+        <li>Prozedurale Kartengenerierung: Algorithmus, Parameter, Seed-System</li>
+        <li>Konkrete Feldgrößen und Erzmengen</li>
+        <li>Karten-Presets (andere Frontier-Muster, Ressourcenlagen)</li>
+        <li>Mindestabstand zwischen Stationen beim Gründen</li>
+        <li>Verhalten von Asteroidenfeldern bei vollständiger Erschöpfung</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       7. MATCH & SIEGBEDINGUNGEN
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>07 · Match-Setup</h2>
+    <h3>Spieler, Teams & Siegbedingungen <span class="tag wip">In Arbeit</span></h3>
+
+    <table>
+      <tr><th>Parameter</th><th>Inhalt</th><th>Status</th></tr>
+      <tr><td>Spielerzahl</td><td>1–8 Spieler</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Spielmodi</td><td>1v1, FFA, Teams</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>KI-Spieler</td><td>Gleicher Slot wie Mensch, selbes Interface</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Spiellänge</td><td>~30–50 Min. Standard, weitere Modi als Preset</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Kartengrößen</td><td>Klein / Mittel / Groß nach Spielerzahl</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Erste Siegbedingung</td><td>Stationsvernichtung — alle Stationen weg = verloren</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Weitere Siegbedingungen</td><td>Kontrollpunkte, Score, Zeitlimit, Hauptstation-Ziel</td><td><span class="tag open">Offen</span></td></tr>
+    </table>
+
+    <h4>Spectator-Modus</h4>
+    <p>
+      Zwei Sichtmodi sind von Anfang an architektonisch eingeplant:
+    </p>
+    <ul>
+      <li><strong>Player View:</strong> Sicht eines Spielers mit dessen Intel und Delay</li>
+      <li><strong>Observer View:</strong> Aufgedeckte Sicht ohne Informationsverzögerung</li>
+    </ul>
+    <p>
+      Später sollen auch reine KI-Partien im Spectator Mode beobachtbar sein.
+    </p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       8. TECHNISCHE ARCHITEKTUR
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>08 · Technische Architektur</h2>
+    <h3>Stack & Module <span class="tag wip">In Arbeit</span></h3>
+
+    <h4>Entschiedener Tech-Stack</h4>
+    <table>
+      <tr><th>Schicht</th><th>Technologie</th><th>Status</th></tr>
+      <tr><td>UI</td><td>Vue.js</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Rendering</td><td>Pixi.js</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Multiplayer / Rooms</td><td>Colyseus</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>Simulation</td><td>Pure TypeScript, server-only, 60 Hz Fixed Tick</td><td><span class="tag done">Definiert</span></td></tr>
+    </table>
+
+    <h4>Kern-Architekturentscheidungen (ADRs)</h4>
+    <table>
+      <tr><th>ADR</th><th>Entscheidung</th><th>Status</th></tr>
+      <tr><td>ADR-002</td><td>Server-only Simulation, kein Client-Predict</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-003</td><td>Message Queue als Core-Primitive (keine physischen Nachrichten)</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-004</td><td>Hop-basiertes Routing mit Pfad-Neuberechnung bei jedem Hop</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-005</td><td>Sensor-State und Player-Intel strikt getrennt</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-006</td><td>Relay-Schiffe statt passiver Infrastruktur (Bojen/Satelliten gestrichen)</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-007</td><td>Kommunikation als gewichtetes Netz — keine Reichweitenblasen</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-008</td><td>Pool-Modell: Global Pool vs. Station Pool</td><td><span class="tag done">Definiert</span></td></tr>
+      <tr><td>ADR-009</td><td>Drohnen nicht direkt steuerbar</td><td><span class="tag done">Definiert</span></td></tr>
+    </table>
+
+    <div class="open-block">
+      <strong>Offene Architektur-Fragen</strong>
+      <ul>
+        <li>Exakte Trennung: Simulation, Rendering, Netzwerkcode</li>
+        <li>Sicherung deterministischer Multiplayer-Simulation</li>
+        <li>Speichermodell für verzögerte Reports und alte Intel-Zustände</li>
+        <li>Wie werden Mensch, KI und Spectator im selben Matchmodell abgebildet?</li>
+        <li>Austauschbare Siegbedingungen als modulares System</li>
+        <li>Statische Config-Struktur (was ist hardcoded, was ist konfigurierbar?)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       9. ROADMAP
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <h2>09 · Roadmap</h2>
+    <h3>Entwicklungsphasen <span class="tag done">Definiert</span></h3>
+
+    <div class="phases">
+      <div class="phase-card active">
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-title">Spielbares Fundament</div>
+        <ul>
+          <li>Kreisförmige Karte</li>
+          <li>1 Station/Spieler</li>
+          <li>Einheitenbewegung</li>
+          <li>Asteroiden entdecken</li>
+          <li>Mining-Drohne</li>
+          <li>Stationsvernichtung als Sieg</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-title">Kernidentität</div>
+        <ul>
+          <li>Verzögerte Reports</li>
+          <li>Veraltete Feindpositionen</li>
+          <li>Befehlslatenz</li>
+          <li>Stationswechsel</li>
+          <li>Scout-Drohnen</li>
+          <li>Spectator Views</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-title">Volles RTS</div>
+        <ul>
+          <li>Produktion</li>
+          <li>Stationsupgrades</li>
+          <li>Mehrere Einheitentypen</li>
+          <li>Automatischer Kampf</li>
+          <li>Siedlerschiffe</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 4</div>
+        <div class="phase-title">Härtung & KI</div>
+        <ul>
+          <li>Netzwerk/Sync</li>
+          <li>Latenz & Reconnect</li>
+          <li>KI-Interface</li>
+          <li>KI-Partien</li>
+          <li>Erste Balance</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:8px; color: var(--light); font-size:12px;">
+      Phase 1 ist das aktuelle Ziel. Die Architektur wird so gebaut, dass Phasen 2–4
+      von Beginn an mitgedacht sind — besonders KI-Interface und Spectator-Modus.
+    </p>
+  </div>
+
+
+  <footer>
+    Distant Orders · Detailreport · Konzeptphase Juni 2026 · Internes Dokument
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distant Orders — Pitch</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0a0e14;
+      --bg-soft:   #11161f;
+      --panel:     #141b26;
+      --ink:       #e8edf4;
+      --mid:       #aab4c2;
+      --dim:       #6c7787;
+      --accent:    #4fe0c4;   /* signal cyan */
+      --accent-2:  #7aa2ff;   /* command blue */
+      --warn:      #ff6b5e;    /* warning red, used sparingly */
+      --rule:      #232c39;
+    }
+
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 75% -10%, rgba(79,224,196,0.08), transparent 60%),
+        radial-gradient(900px 600px at 10% 20%, rgba(122,162,255,0.06), transparent 55%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    /* ───────── HERO ───────── */
+    .hero {
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    h1.title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      margin-bottom: 26px;
+    }
+    .title .accent { color: var(--accent); }
+    .tagline {
+      font-size: 21px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--mid);
+      max-width: 600px;
+    }
+    .tagline strong { color: var(--ink); font-weight: 500; }
+
+    .hero-meta {
+      margin-top: 52px;
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+    .hero-meta span { color: var(--mid); }
+
+    /* ───────── SECTION SCAFFOLD ───────── */
+    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
+    .sec-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    p { margin-bottom: 18px; color: var(--mid); max-width: 660px; }
+    p strong { color: var(--ink); font-weight: 600; }
+    .lead { font-size: 18px; color: var(--ink); font-weight: 300; line-height: 1.6; }
+
+    /* ───────── PULL QUOTE ───────── */
+    .quote {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      padding: 12px 0 12px 30px;
+      border-left: 2px solid var(--accent);
+      margin: 40px 0;
+      max-width: 700px;
+    }
+    .quote .accent { color: var(--accent); }
+
+    /* ───────── PILLARS ───────── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .pillar {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .pillar .pi {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .pillar h3 { font-size: 16px; margin-bottom: 8px; }
+    .pillar p { font-size: 14px; margin-bottom: 0; line-height: 1.6; }
+
+    /* ───────── LOOP JOURNEY ───────── */
+    .loop { margin-top: 28px; }
+    .loop-step {
+      display: flex;
+      gap: 22px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .loop-step:last-child { border-bottom: 1px solid var(--rule); }
+    .loop-step .n {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 26px;
+      padding-top: 2px;
+    }
+    .loop-step .body { flex: 1; }
+    .loop-step h3 { font-size: 15px; margin-bottom: 3px; }
+    .loop-step p { font-size: 14px; margin-bottom: 0; color: var(--dim); }
+
+    /* ───────── TWO STREAMS ───────── */
+    .streams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .stream {
+      border-radius: 10px;
+      padding: 26px;
+      border: 1px solid var(--rule);
+    }
+    .stream.info { background: linear-gradient(160deg, rgba(122,162,255,0.10), transparent); }
+    .stream.matter { background: linear-gradient(160deg, rgba(79,224,196,0.10), transparent); }
+    .stream .label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .stream.info .label { color: var(--accent-2); }
+    .stream.matter .label { color: var(--accent); }
+    .stream h3 { font-size: 19px; margin-bottom: 10px; }
+    .stream p { font-size: 14px; margin-bottom: 0; line-height: 1.6; }
+
+    /* ───────── FEATURE ROW ───────── */
+    .feat { display: flex; gap: 24px; margin-top: 26px; align-items: baseline; }
+    .feat .tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-width: 140px;
+      padding-top: 2px;
+    }
+    .feat .txt { flex: 1; }
+    .feat .txt p { margin-bottom: 0; }
+
+    /* ───────── VISUAL MOOD ───────── */
+    .mood {
+      margin-top: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background:
+        radial-gradient(600px 300px at 80% 0%, rgba(79,224,196,0.12), transparent 60%),
+        var(--bg-soft);
+      padding: 36px;
+      overflow: hidden;
+      position: relative;
+    }
+    .mood .scan {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 4px);
+      pointer-events: none;
+    }
+    .mood h3 { color: var(--accent); margin-bottom: 14px; position: relative; }
+    .mood p { position: relative; }
+    .swatches { display: flex; gap: 10px; margin-top: 20px; position: relative; }
+    .sw { width: 46px; height: 46px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+
+    /* ───────── DIFFERENTIATOR ───────── */
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+    .diff-col { padding: 26px; }
+    .diff-col.them { background: var(--bg-soft); }
+    .diff-col.us { background: linear-gradient(160deg, rgba(79,224,196,0.08), transparent); border-left: 1px solid var(--rule); }
+    .diff-col .h {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .diff-col.them .h { color: var(--dim); }
+    .diff-col.us .h { color: var(--accent); }
+    .diff-col ul { list-style: none; }
+    .diff-col li { font-size: 14px; padding: 7px 0; color: var(--mid); border-top: 1px solid var(--rule); }
+    .diff-col li:first-child { border-top: none; }
+
+    /* ───────── SCOPE STRIP ───────── */
+    .scope { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .scope .item { text-align: center; padding: 20px 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+    .scope .big { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+    .scope .sm { font-size: 12px; color: var(--dim); letter-spacing: 0.04em; }
+
+    /* ───────── CLOSE ───────── */
+    .close { padding: 96px 0; text-align: center; border-bottom: none; }
+    .close .q {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em;
+      color: var(--ink); max-width: 640px; margin: 0 auto 28px;
+    }
+    .close .q .accent { color: var(--accent); }
+    .close .sig { font-size: 13px; color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Space Grotesk', sans-serif; }
+
+    @media print {
+      .hero { min-height: auto; padding: 40px 0; }
+      section { padding: 40px 0; break-inside: avoid; }
+      .page { padding: 0 40px; }
+      h1.title { font-size: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ════════ HERO ════════ -->
+    <div class="hero">
+      <div class="eyebrow">Multiplayer Space Strategy · Pitch</div>
+      <h1 class="title">Distant<br><span class="accent">Orders</span></h1>
+      <p class="tagline">
+        Ein Weltraum-RTS, in dem du nie die Gegenwart befehligst — sondern
+        <strong>immer aus der Vergangenheit heraus</strong>. Macht entsteht nicht
+        aus Feuerkraft, sondern daraus, wer zuerst weiß, was wirklich passiert.
+      </p>
+      <div class="hero-meta">
+        <div>Genre <span>Echtzeit-Strategie</span></div>
+        <div>Spieler <span>1–8, Teams &amp; KI</span></div>
+        <div>Partie <span>30–50 Min.</span></div>
+        <div>Status <span>Konzept &amp; Prototyp</span></div>
+      </div>
+    </div>
+
+
+    <!-- ════════ 01 · DER KERN ════════ -->
+    <section>
+      <div class="sec-num">01 — DIE IDEE</div>
+      <h2>Im Weltraum reist auch eine Nachricht mit Lichtgeschwindigkeit. Nur ist die manchmal zu langsam.</h2>
+      <p class="lead">
+        Distant Orders nimmt das vielleicht ehrlichste Detail des Weltraums und macht es
+        zum Herzstück eines Strategiespiels: Information ist nie sofort da.
+      </p>
+      <p>
+        Jede deiner Einheiten sieht ihre Umgebung in Echtzeit. Aber <em>du</em> erfährst
+        davon erst, wenn ein Bericht durch dein Netz aus Stationen und Schiffen zu dir
+        zurückgereist ist. Je größer dein Reich, desto älter die Nachrichten an seinen
+        Rändern. Du blickst nicht auf eine Karte der Gegenwart — du blickst auf eine
+        Collage aus Momentaufnahmen unterschiedlichen Alters.
+      </p>
+      <div class="quote">
+        Du siehst einen Kampf am Rand der Galaxie. Aber du schaust nicht zu.<br>
+        Du schaust <span class="accent">in die Vergangenheit.</span>
+      </div>
+      <p>
+        Das ist kein klassischer Nebel des Krieges. Auch das Bekannte ist nur so frisch
+        wie der letzte Bericht. Eine feindliche Flotte, von der du vor fünf Minuten gehört
+        hast, könnte längst woanders sein. Jede Entscheidung trägt diese Frage in sich:
+        <strong>Stimmt das, was ich da sehe, überhaupt noch?</strong>
+      </p>
+    </section>
+
+
+    <!-- ════════ 02 · FANTASIE ════════ -->
+    <section>
+      <div class="sec-num">02 — DIE SPIELERFANTASIE</div>
+      <h2>Du bist kein Pilot. Du bist ein Kommandant, der seinem Reich vertrauen muss.</h2>
+      <p>
+        Andere Strategiespiele geben dir die Allmacht: alles sehen, alles sofort steuern.
+        Distant Orders nimmt sie dir bewusst weg — und gibt dir dafür etwas Interessanteres.
+        Du führst über <strong>Ziele, Regeln und Delegation</strong>, nicht über tausend
+        Einzelklicks. Deine Drohnen arbeiten autonom. Deine Flotten denken mit. Deine
+        Stationen verwalten sich nach deiner Doktrin.
+      </p>
+      <p>
+        Gut spielen heißt hier nicht: schneller klicken. Es heißt: besser einschätzen.
+        Wessen Aufklärung ist frischer? Wessen Befehle kommen schneller an? Wer hat sein
+        Netz so gebaut, dass er an der Front reagieren kann, bevor der Gegner es merkt?
+      </p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pi">/ 01</div>
+          <h3>Verzögerung statt Allsicht</h3>
+          <p>Unsicherheit ist kein Hindernis, sondern das eigentliche Spielfeld.</p>
+        </div>
+        <div class="pillar">
+          <div class="pi">/ 02</div>
+          <h3>Führen durch Stationen</h3>
+          <p>Dein Standort im Netz entscheidet, wie schnell die Welt dir gehorcht.</p>
+        </div>
+        <div class="pillar">
+          <div class="pi">/ 03</div>
+          <h3>Autonome Maschinen</h3>
+          <p>Wirtschaft und Aufklärung laufen von selbst — du gibst die Regeln vor.</p>
+        </div>
+        <div class="pillar">
+          <div class="pi">/ 04</div>
+          <h3>Expansion als Wagnis</h3>
+          <p>Neue Stationen geben Kontrolle. Und machen dich angreifbar.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════ 03 · WIE ES SICH SPIELT ════════ -->
+    <section>
+      <div class="sec-num">03 — WIE ES SICH SPIELT</div>
+      <h2>Vertraut beginnen, dann das Gefühl kippen lassen.</h2>
+      <p>
+        Die ersten Minuten fühlen sich an wie ein klassisches RTS: eine Station, ein
+        schnelles Startschiff, erste Entscheidungen. Aufbruch, Aufbau, Neugier. Erst wenn
+        dein Reich wächst, beginnt die Distanz zu arbeiten — und das Spiel wird zu etwas,
+        das es vorher nicht gab.
+      </p>
+
+      <div class="loop">
+        <div class="loop-step">
+          <div class="n">01</div>
+          <div class="body">
+            <h3>Aufbrechen</h3>
+            <p>Mit Station und Startschiff losziehen, erste Asteroidenfelder selbst erkunden.</p>
+          </div>
+        </div>
+        <div class="loop-step">
+          <div class="n">02</div>
+          <div class="body">
+            <h3>Entscheiden</h3>
+            <p>Mining-Drohnen für Wirtschaft? Oder Scouts für frühe Augen im Dunkeln?</p>
+          </div>
+        </div>
+        <div class="loop-step">
+          <div class="n">03</div>
+          <div class="body">
+            <h3>Wachsen lassen</h3>
+            <p>Drohnen übernehmen die Routine. Du planst, statt zu mikromanagen.</p>
+          </div>
+        </div>
+        <div class="loop-step">
+          <div class="n">04</div>
+          <div class="body">
+            <h3>Flotten führen</h3>
+            <p>Verbände bekommen Aufträge — Patrouille, Raid, Angriff — und Reisezeit zählt.</p>
+          </div>
+        </div>
+        <div class="loop-step">
+          <div class="n">05</div>
+          <div class="body">
+            <h3>Expandieren</h3>
+            <p>Siedlerschiffe gründen neue Stationen, ziehen dein Nervensystem in den Raum.</p>
+          </div>
+        </div>
+        <div class="loop-step">
+          <div class="n">06</div>
+          <div class="body">
+            <h3>Überlisten</h3>
+            <p>Mit frischerer Information zuschlagen, wo der Gegner noch blind ist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════ 04 · ZWEI STRÖME ════════ -->
+    <section>
+      <div class="sec-num">04 — DAS HERZSTÜCK</div>
+      <h2>Alles im Spiel kämpft gegen dieselbe Sache: Distanz.</h2>
+      <p>
+        Distant Orders hat eine ungewöhnlich saubere Grundidee. Über dieselbe Geografie
+        fließen zwei Ströme — und beide werden langsamer, je weiter sie reisen müssen.
+      </p>
+
+      <div class="streams">
+        <div class="stream info">
+          <div class="label">Strom I — Information</div>
+          <h3>Was du weißt</h3>
+          <p>
+            Berichte und Befehle reisen durch dein Kommunikationsnetz. Verzögert,
+            umleitbar, unterbrechbar. Zerstöre einen Knoten, und Nachrichten gehen
+            verloren. Wissen wird zur Ressource.
+          </p>
+        </div>
+        <div class="stream matter">
+          <div class="label">Strom II — Materie</div>
+          <h3>Was du hast</h3>
+          <p>
+            Ressourcen liegen physisch in Stationslagern, nicht in einem globalen Konto.
+            Transporter fahren echte Routen — sichtbar, eskortierbar und
+            <strong>raidbar</strong>. Versorgungslinien werden zu Zielen.
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top:30px;">
+        Beide Ströme erzeugen dieselbe Spannung: Du führst dein Imperium „durch einen
+        Schleier". Selbst ein Bauauftrag an einer fernen Station kann scheitern — weil
+        ihr Lager längst geplündert war, du es nur noch nicht wusstest.
+      </p>
+    </section>
+
+
+    <!-- ════════ 05 · STATIONEN ════════ -->
+    <section>
+      <div class="sec-num">05 — DEIN SITZ DER MACHT</div>
+      <h2>Du regierst immer durch genau eine Station.</h2>
+      <p>
+        Von ihr gehen deine Befehle aus, bei ihr laufen alle Berichte ein. Eine Station
+        nahe der Front lässt dich blitzschnell reagieren — setzt dich aber dem Feuer aus.
+        Eine sichere Station im Hinterland ist behäbig, aber stabil. Wo du sitzt, ist
+        eine ständige strategische Frage.
+      </p>
+
+      <div class="feat">
+        <div class="tag">Stationswechsel</div>
+        <div class="txt"><p>
+          Kein Teleport. Der Wechselbefehl reist erst durch das Netz — und während er
+          unterwegs ist, kannst du nichts befehlen. Ein bewusstes, riskantes Commitment.
+          Wird das Ziel vorher zerstört, scheitert der Wechsel lautlos.
+        </p></div>
+      </div>
+      <div class="feat">
+        <div class="tag">Pool-Modell</div>
+        <div class="txt"><p>
+          Jede Flotte gehört entweder dir direkt (volle Latenz, volle Kontrolle) oder
+          einer Station (schneller, aber sie folgt deren Logik). Das Verschieben zwischen
+          beiden ist dein zentraler Hebel zwischen Präzision und Reaktionsgeschwindigkeit.
+        </p></div>
+      </div>
+      <div class="feat">
+        <div class="tag">Ausbau</div>
+        <div class="txt"><p>
+          Stationen spezialisieren sich über ein begrenztes Budget — Wirtschaft,
+          Produktion, Verteidigung, Kommando, Aufklärung. Keine festen Klassen: Rollen
+          entstehen aus deinen Entscheidungen.
+        </p></div>
+      </div>
+    </section>
+
+
+    <!-- ════════ 06 · LEBENDIGE FLOTTEN ════════ -->
+    <section>
+      <div class="sec-num">06 — LEBENDIGE FLOTTEN</div>
+      <h2>Deine Flotten verhandeln untereinander, wer zur Hilfe eilt.</h2>
+      <p>
+        Weil du nicht alles in Echtzeit steuern kannst, muss dein Militär selbst denken.
+        Verbände bekommen einen Auftrag und setzen ihn eigenständig um — sie teilen sich
+        auf, ziehen sich zurück, reagieren auf Notrufe. Aber das eigentlich Schöne
+        passiert dazwischen.
+      </p>
+      <div class="quote">
+        Ein Raider greift deine Miner an. Ein Hilferuf geht raus.<br>
+        Drei Patrouillen hören ihn — und <span class="accent">einigen sich</span>,
+        wer reagiert.
+      </div>
+      <p>
+        Ein Hilferuf trägt sein Gewicht in sich: Wie wertvoll ist das Bedrohte? Wie
+        dringend? Sobald eine nahe Flotte zusagt, verstummt der Ruf für die anderen — kein
+        sinnloses Zusammenrotten, kein tatenloses Wegsehen. Ein kleiner Überfall zieht
+        kleine Kräfte; eine echte Schlacht eskaliert und ruft Verstärkung. Und wenn du
+        einen Angriff <em>unbedingt</em> durchziehen willst, setzt du ihn auf
+        „unbeirrbar" — dann lässt er sich von keinem Ablenkungsmanöver kaufen.
+      </p>
+      <p>
+        Das Ergebnis: ein Militär, das sich anfühlt wie kommandiert, nicht wie ferngesteuert.
+      </p>
+    </section>
+
+
+    <!-- ════════ 07 · DIE WELT ════════ -->
+    <section>
+      <div class="sec-num">07 — DIE WELT</div>
+      <h2>Eine Arena, die dich nach vorne zwingt.</h2>
+      <p>
+        Gespielt wird in einer großen, kreisförmigen Weltraum-Arena. Die Spieler starten
+        an gegenüberliegenden Rändern, umgeben von sicheren, frühen Ressourcen. Das
+        Wertvolle aber liegt in der Mitte — selten, reich und dauerhaft umkämpft.
+      </p>
+      <p>
+        Und die Felder sind <strong>endlich</strong>. Wer früh nur sicher abbaut, läuft
+        spät trocken. Die Mining-Frontier wandert, das Erz zieht sich in gefährliche
+        Zonen zurück, und die Wirtschaft selbst schiebt dich aus der Komfortzone in den
+        Konflikt. Expansion ist kein Bonus — sie ist Notwendigkeit unter Unsicherheit.
+      </p>
+    </section>
+
+
+    <!-- ════════ 08 · LOOK & FEEL ════════ -->
+    <section>
+      <div class="sec-num">08 — LOOK &amp; FEEL</div>
+      <h2>Stille, dunkle Weite — sichtbar gemacht durch Signale.</h2>
+      <p>
+        Die visuelle Identität folgt direkt aus der Fantasie. Der Raum ist groß, dunkel
+        und unheimlich ruhig. Was du siehst, sind Navigationslichter, Triebwerke,
+        Sensorpulse, Kommunikationssignale — und die alten Spuren vergangener Kämpfe.
+        Klare Silhouetten sorgen dafür, dass alles auch ohne HUD lesbar bleibt: Stationen
+        als massive Machtknoten, Schiffe als scharfe Keile, Drohnen als kleine,
+        funktionale Marker.
+      </p>
+
+      <div class="mood">
+        <div class="scan"></div>
+        <h3>Richtung: Technoid Dark Geometry</h3>
+        <p style="color:var(--mid); max-width:600px;">
+          Tiefes Schwarz und Anthrazit, harte Geometrie, scanartige Kanten und sparsame,
+          leuchtende Akzente. Ein Look, der den Kommunikationskrieg <em>fühlbar</em> macht —
+          und der sich in 2D sauber und produktionsrealistisch umsetzen lässt.
+        </p>
+        <div class="swatches">
+          <div class="sw" style="background:#0a0e14;"></div>
+          <div class="sw" style="background:#141b26;"></div>
+          <div class="sw" style="background:#4fe0c4;"></div>
+          <div class="sw" style="background:#7aa2ff;"></div>
+          <div class="sw" style="background:#ff6b5e;"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════ 09 · WARUM ════════ -->
+    <section>
+      <div class="sec-num">09 — WARUM ES HERAUSSTICHT</div>
+      <h2>Eine Mechanik, die andere wegabstrahieren — wir machen sie zum Spiel.</h2>
+
+      <div class="diff-grid">
+        <div class="diff-col them">
+          <div class="h">Klassisches RTS</div>
+          <ul>
+            <li>Perfekte Echtzeit-Allsicht</li>
+            <li>Befehle wirken sofort</li>
+            <li>Sieg durch Tempo &amp; Micro</li>
+            <li>Information ist gratis</li>
+          </ul>
+        </div>
+        <div class="diff-col us">
+          <div class="h">Distant Orders</div>
+          <ul>
+            <li>Verzögertes, alterndes Wissen</li>
+            <li>Befehle reisen — Standort zählt</li>
+            <li>Sieg durch Einschätzung &amp; Position</li>
+            <li>Information ist die knappste Ressource</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:30px;">
+        Das Ergebnis ist ein RTS für Spieler, die Tiefe über Tempo stellen — strategisch,
+        atmosphärisch, eigenständig. Eine Fantasie, die es so noch nicht gibt, auf einem
+        vertrauten Fundament, das sofort zugänglich ist.
+      </p>
+    </section>
+
+
+    <!-- ════════ 10 · UMFANG ════════ -->
+    <section>
+      <div class="sec-num">10 — UMFANG &amp; AMBITION</div>
+      <h2>Klar fokussiert auf ein vollständig spielbares Match.</h2>
+      <p>
+        Das erste große Ziel ist kein Tech-Demo, sondern eine echte, gewinnbare Partie.
+        Balancing, mehr Inhalte und Gegner-KI folgen — aber Mehrspieler, KI-Slots und ein
+        Beobachtermodus sind von Anfang an mitgedacht.
+      </p>
+      <div class="scope">
+        <div class="item"><div class="big">1–8</div><div class="sm">Spieler · Teams &amp; FFA</div></div>
+        <div class="item"><div class="big">30–50</div><div class="sm">Minuten pro Partie</div></div>
+        <div class="item"><div class="big">2</div><div class="sm">Spectator-Sichten</div></div>
+        <div class="item"><div class="big">KI</div><div class="sm">gleicher Slot wie Mensch</div></div>
+      </div>
+    </section>
+
+
+    <!-- ════════ CLOSE ════════ -->
+    <div class="close">
+      <div class="q">
+        Wer gewinnt, ist nicht der mit den meisten Schiffen.<br>
+        Sondern der, der zuerst <span class="accent">wusste</span>.
+      </div>
+      <div class="sig">Distant Orders · Konzeptphase 2026</div>
+    </div>
+
+  </div>
+</body>
+</html>

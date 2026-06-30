@@ -1,0 +1,10 @@
+# Build-runner state and per-ticket progress artifacts
+Artifacts/
+
+# Node
+node_modules/
+dist/
+*.log
+
+# Local Claude Code settings
+.claude/settings.local.json

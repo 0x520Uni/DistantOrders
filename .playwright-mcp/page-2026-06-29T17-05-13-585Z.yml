@@ -1,0 +1,5 @@
+- generic [ref=e6]:
+  - generic [ref=e7]: "Eisen: 0"
+  - generic [ref=e8]:
+    - button "Mining-Drohne bauen" [disabled] [ref=e9]
+    - button "Kampfschiff bauen" [disabled] [ref=e10]

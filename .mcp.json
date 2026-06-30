@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "youtrack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://0x520.youtrack.cloud/mcp",
+        "--header",
+        "Authorization:${YOUTRACK_AUTH_HEADER}"
+      ],
+      "env": {
+        "YOUTRACK_AUTH_HEADER": "Bearer ${YOUTRACK_TOKEN_0x520}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    
+    "rider": {
+      "type": "sse",
+      "url": "http://localhost:64868/sse",
+      "headers": {}
+    }
+  }
+}
